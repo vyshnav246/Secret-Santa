@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add a Feature</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #0f2e24;
+    --pine-deep: #081b15;
+    --cream: #f7efdc;
+    --brick: #b8322a;
+    --gold: #e8b948;
+    --mint: #8fd3b0;
+    --line: rgba(247, 239, 220, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #184a3b 0%, var(--pine) 45%, var(--pine-deep) 100%);
+    color: var(--cream);
+    font-family: "DM Sans", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    max-width: 560px;
+    width: 100%;
+    background: rgba(247, 239, 220, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    margin: 0 0 12px;
+  }
+  h1 span { color: var(--gold); }
+  p { color: var(--mint); line-height: 1.6; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    background: rgba(8, 27, 21, 0.6);
+    color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    font: inherit;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    background: var(--brick);
+    color: var(--cream);
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    margin-top: 16px;
+    cursor: pointer;
+  }
+  button:hover { transform: translateY(-2px); }
+  .msg { color: var(--gold); margin-top: 14px; min-height: 1.4em; }
+  .back {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .back:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Add a <span>Feature</span></h1>
+  <p>Describe the feature you'd like to see in the Name Picker.</p>
+
+  <textarea id="featureText" placeholder="e.g. Add a countdown timer before the draw"></textarea>
+  <button id="sendBtn">Submit idea</button>
+  <p class="msg" id="msg"></p>
+
+  <a class="back" href="index.html">&larr; Back to Name Picker</a>
+</div>
+
+<script>
+  const text = document.getElementById('featureText');
+  const msg = document.getElementById('msg');
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    if (!text.value.trim()) {
+      msg.textContent = 'Please write something first.';
+      return;
+    }
+    msg.textContent = 'Thanks! Your idea is noted.';
+    text.value = '';
+  });
+</script>
+</body>
+</html>
